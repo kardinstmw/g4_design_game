@@ -32,7 +32,7 @@ section[id]{scroll-margin-top:72px}
 .site-nav{background:rgba(17,17,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
 .site-nav .container{display:flex;align-items:center;gap:24px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.brand img{height:46px;width:auto;mix-blend-mode:lighten}
+.brand img{height:64px;width:auto;mix-blend-mode:lighten}
 .brand span{font-size:1.05rem;letter-spacing:.06em}
 .nav-links{display:none;gap:28px;margin-left:auto}
 .nav-links a{color:var(--muted);text-decoration:none;transition:color .2s}
