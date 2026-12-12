@@ -25,28 +25,16 @@
     img.addEventListener('error', function () { img.style.display = 'none'; });
   });
 
-  // 3. Отправка формы предзаказа на почту (через FormSubmit) и переход на страницу «Спасибо»
+  // 3. Форма предзаказа: обычная отправка на FormSubmit, после неё — страница «Спасибо»
   var form = document.getElementById('orderForm');
   if (form) {
-    var btn = form.querySelector('button[type=submit]');
-    var msg = form.querySelector('.form-msg');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      var label = btn.textContent;
-      btn.disabled = true; btn.textContent = 'Отправляем…'; msg.style.display = 'none';
-      fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-        .then(function (res) {
-          if (res.ok && String(res.j.success) === 'true') { window.location.href = 'thank-you.html'; }
-          else { throw new Error('send'); }
-        })
-        .catch(function () {
-          btn.disabled = false; btn.textContent = label;
-          msg.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или напишите нам: g4storee.help@gmail.com';
-          msg.style.display = 'block';
-        });
+    var next = document.createElement('input');
+    next.type = 'hidden'; next.name = '_next';
+    next.value = new URL('thank-you.html', window.location.href).href;
+    form.appendChild(next);
+    form.addEventListener('submit', function () {
+      var btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Отправляем…';
     });
   }
 })();
-
